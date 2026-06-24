@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>EchoApeVR Mods Hub</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial;
+  background: #0b1220;
+  color: white;
+}
+
+/* TOP BAR */
+.topbar {
+  background: #111a2e;
+  padding: 15px;
+  text-align: center;
+  color: #00aaff;
+  font-size: 22px;
+}
+
+/* SEARCH BAR */
+.search {
+  width: 90%;
+  max-width: 500px;
+  display: block;
+  margin: 15px auto;
+  padding: 10px;
+  border-radius: 8px;
+  border: none;
+  background: #0f1a33;
+  color: white;
+}
+
+/* CATEGORY BAR */
+.categories {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.cat {
+  padding: 8px 12px;
+  background: #162447;
+  border: none;
+  color: white;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.cat:hover {
+  background: #00aaff;
+}
+
+/* GRID */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 15px;
+  padding: 20px;
+}
+
+/* CARD */
+.card {
+  background: #111a2e;
+  border: 1px solid #1f2a44;
+  padding: 15px;
+  border-radius: 12px;
+  transition: 0.2s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  border-color: #00aaff;
+}
+
+.card h3 {
+  margin: 0;
+  color: #00aaff;
+}
+
+.btn {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 8px 12px;
+  background: #00aaff;
+  color: white;
+  text-decoration: none;
+  border-radius: 8px;
+}
+
+.btn:hover {
+  background: #00cfff;
+}
+
+.hide {
+  display: none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="topbar">EchoApeVR Mods Marketplace</div>
+
+<input class="search" id="search" placeholder="Search mods...">
+
+<div class="categories">
+  <button class="cat" onclick="filter('all')">All</button>
+  <button class="cat" onclick="filter('menu')">Menus</button>
+  <button class="cat" onclick="filter('tool')">Tools</button>
+  <button class="cat" onclick="filter('mod')">Mods</button>
+</div>
+
+<div class="grid" id="grid">
+
+  <div class="card" data-type="menu" data-name="Hamburbur Menu">
+    <h3>Hamburbur Menu</h3>
+    <p>Main Gorilla Tag menu</p>
+    <a class="btn" href="https://drive.google.com/uc?export=download&id=1IDiL3Iwfc4d0lyCnNftugVUwn7ceSUD1">Download</a>
+  </div>
+
+  <div class="card" data-type="menu" data-name="Juul Menu">
+    <h3>Juul Menu</h3>
+    <p>Utility mod pack</p>
+    <a class="btn" href="https://drive.google.com/uc?export=download&id=1UkEDvIkPbBjw8bVn86cemEx_k6EY-sRy">Download</a>
+  </div>
+
+  <div class="card" data-type="mod" data-name="Monosandbox">
+    <h3>Monosandbox</h3>
+    <p>Movement / sandbox mods</p>
+    <a class="btn" href="https://drive.google.com/uc?export=download&id=1lXXniXkrkFmy7-8g4VKqxGRbbk6RN6j0">Download</a>
+  </div>
+
+  <div class="card" data-type="mod" data-name="NothingMenu">
+    <h3>NothingMenu</h3>
+    <p>Visual enhancement pack</p>
+    <a class="btn" href="https://drive.google.com/uc?export=download&id=16FoZtr8Q1mFz4y6HYL3LG4f9hX0HGBQN">Download</a>
+  </div>
+
+  <div class="card" data-type="tool" data-name="Nylox">
+    <h3>Nylox</h3>
+    <p>Injector / tool system</p>
+    <a class="btn" href="https://drive.google.com/uc?export=download&id=13JomuDk9yFsn22Wuw1n09ds4lf9OqPCQ">Download</a>
+  </div>
+
+</div>
+
+<script>
+const search = document.getElementById("search");
+const cards = document.querySelectorAll(".card");
+
+search.addEventListener("input", function () {
+  const value = this.value.toLowerCase();
+
+  cards.forEach(card => {
+    const name = card.dataset.name.toLowerCase();
+    card.style.display = name.includes(value) ? "block" : "none";
+  });
+});
+
+function filter(type) {
+  cards.forEach(card => {
+    if (type === "all") {
+      card.style.display = "block";
+    } else {
+      card.style.display = card.dataset.type === type ? "block" : "none";
+    }
+  });
+}
+</script>
+
+</body>
+</html>
